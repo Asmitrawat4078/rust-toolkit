@@ -13,7 +13,7 @@ Four offline command-line tools for working with project documentation, agent jo
 
 [Download the Windows ZIP](downloads/Four-Rust-Tools-Windows-x64.zip), extract it, and double-click **Run.exe** in a tool's folder. Press Enter at the input prompt to use the included sample. To run all samples, double-click **Test All.cmd**. The README Doctor sample intentionally reports broken documentation; that is the expected result.
 
-These binaries are unsigned. [See the full Windows test status](docs/windows-test-results.txt): Windows x64 compilation and binary format were verified; native execution was not. The same source builds passed on Linux. A Rust installation is not needed for the packaged executables.
+These binaries are unsigned. [See the full Windows test status](docs/windows-test-results.txt): All four launchers and their included examples passed in separate jobs on GitHub-hosted Windows runners. The same sources were also tested on Linux. A Rust installation is not needed for the packaged executables.
 
 ## Build from source
 

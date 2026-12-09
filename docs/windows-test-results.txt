@@ -1,11 +1,13 @@
-WINDOWS x64 RELEASE VERIFICATION - 2026-12-08
+WINDOWS x64 RELEASE VERIFICATION - 2026-12-09
 
 Built with Rust 1.100.1 targeting x86_64-pc-windows-gnu.
 PE32+ x86-64 architecture and DLL imports verified for all eight executables.
 Imports are Windows system DLLs; no MinGW or other DLL is bundled or required.
-The Windows test binaries also compiled. Windows execution was NOT verified:
-the cloud compatibility layer could not create its local socket, and no native
-Windows test machine was connected.
+The public Windows ZIP was downloaded and extracted independently in four
+GitHub-hosted Windows jobs. Each project’s packaged Run.exe passed its sample
+workflow. README Doctor returned the expected code 1 for the intentionally
+broken sample. This was a command-line test, not a SmartScreen or desktop test.
+Results: https://github.com/Asmitrawat4078/rust-toolkit/actions/runs/48242415007
 
 The same sources were built on Linux and exercised in the exact packaged
 folder layout. All 34 project tests and 19 launcher/CLI workflow checks passed:
