@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "events": [
+    {
+      "ts_ms": 1000,
+      "run": "review-01",
+      "span": "1",
+      "action": "plan.build",
+      "phase": "start"
+    },
+    {
+      "ts_ms": 1150,
+      "run": "review-01",
+      "span": "1",
+      "action": "plan.build",
+      "phase": "ok"
+    },
+    {
+      "ts_ms": 1160,
+      "run": "review-01",
+      "span": "2",
+      "action": "workspace.read",
+      "phase": "start"
+    },
+    {
+      "ts_ms": 1200,
+      "run": "review-01",
+      "span": "2",
+      "action": "workspace.read",
+      "phase": "ok"
+    },
+    {
+      "ts_ms": 1210,
+      "run": "review-01",
+      "span": "3",
+      "action": "network.request",
+      "phase": "deny",
+      "reason_code": "outside_scope"
+    },
+    {
+      "ts_ms": 1220,
+      "run": "review-02",
+      "span": "1",
+      "action": "workspace.read",
+      "phase": "start"
+    },
+    {
+      "ts_ms": 1270,
+      "run": "review-01",
+      "span": "4",
+      "action": "report.write",
+      "phase": "start"
+    },
+    {
+      "ts_ms": 1340,
+      "run": "review-02",
+      "span": "1",
+      "action": "workspace.read",
+      "phase": "ok"
+    },
+    {
+      "ts_ms": 1360,
+      "run": "review-02",
+      "span": "2",
+      "action": "report.write",
+      "phase": "start"
+    },
+    {
+      "ts_ms": 1400,
+      "run": "review-02",
+      "span": "2",
+      "action": "report.write",
+      "phase": "error",
+      "reason_code": "validation_failed"
+    }
+  ],
+  "spans": [
+    {
+      "run": "review-01",
+      "span": "1",
+      "action": "plan.build",
+      "start_ms": 1000,
+      "duration_ms": 150,
+      "outcome": "ok"
+    },
+    {
+      "run": "review-01",
+      "span": "2",
+      "action": "workspace.read",
+      "start_ms": 1160,
+      "duration_ms": 40,
+      "outcome": "ok"
+    },
+    {
+      "run": "review-02",
+      "span": "1",
+      "action": "workspace.read",
+      "start_ms": 1220,
+      "duration_ms": 120,
+      "outcome": "ok"
+    },
+    {
+      "run": "review-02",
+      "span": "2",
+      "action": "report.write",
+      "start_ms": 1360,
+      "duration_ms": 40,
+      "outcome": "error"
+    }
+  ],
+  "findings": [
+    {
+      "code": "policy_denied",
+      "run": "review-01",
+      "span": "3",
+      "action": "network.request",
+      "ts_ms": 1210,
+      "reason_code": "outside_scope"
+    },
+    {
+      "code": "unfinished_span",
+      "run": "review-01",
+      "span": "4",
+      "action": "report.write",
+      "ts_ms": 1270,
+      "reason_code": null
+    },
+    {
+      "code": "tool_error",
+      "run": "review-02",
+      "span": "2",
+      "action": "report.write",
+      "ts_ms": 1400,
+      "reason_code": "validation_failed"
+    }
+  ]
+}

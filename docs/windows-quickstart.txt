@@ -1,0 +1,24 @@
+FOUR RUST TOOLS | WINDOWS 10/11 x64
+
+Extract the entire ZIP first. Do not open executables straight from the ZIP preview.
+Open a tool folder and double-click Run.exe. Press Enter at the input prompt to try
+its sample, or paste a path to use your own files. Keep Run.exe and the named tool
+.exe together. You can also drag a file or project folder onto Run.exe.
+
+Wear Reducer   JSON readings -> reduced JSON in Output; CSV is not accepted.
+Trace Lens     Normalized agent JSONL -> a local HTML report in Output.
+README Doctor  Project folder -> README findings shown in the console.
+README Anything Project folder, notes, CSV or JSON -> a README preview.
+                Choose y at the save prompt to write README.generated.md.
+                It will not overwrite your original README or an existing draft.
+
+No Rust, Python, Docker, AI key or Internet connection is needed to run the
+packaged applications. The apps are unsigned and were built for x64, not Arm64.
+Command-line users can call each named .exe with --help. Project sources were
+delivered earlier; the launcher source is in this ZIP as launcher-source.rs.
+
+Want to check this computer?
+Double-click Test All.cmd to run the included samples in about a few seconds.
+The README Doctor sample intentionally reports findings; that counts as a pass.
+The test does not change the original sample data or your repositories.
+See TEST RESULTS.txt for the distinction between Linux and Windows verification.

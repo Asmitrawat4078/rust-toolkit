@@ -1,0 +1,1 @@
+{"name":"desk-tasks","description":"Track daily maintenance tasks from a local command-line interface.","license":"MIT","scripts":{"start":"node src/index.js","test":"node --test"}}

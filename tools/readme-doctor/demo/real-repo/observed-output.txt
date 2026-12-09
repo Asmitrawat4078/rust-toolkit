@@ -1,0 +1,5 @@
+README.md:21 [missing_subcommand] 'agent-cost-audit' expects a subcommand: audit | runs
+README.md:22 [missing_subcommand] 'agent-cost-audit' expects a subcommand: audit | runs
+README.md:23 [missing_subcommand] 'agent-cost-audit' expects a subcommand: audit | runs
+README.md:40 [missing_subcommand] 'agent-cost-audit' expects a subcommand: audit | runs
+4 supported checks, 4 findings (no commands executed).
