@@ -67,6 +67,24 @@ fn tests_real_fenced_demo_and_location() {
     );
 }
 #[test]
+fn windows_line_endings_preserve_fenced_command_locations() {
+    let fixture = Fixture::new();
+    let lf = "# Demo\n\n```bash\npython absent.py\npython another.py\n```\n";
+    fixture.add("README.md", lf);
+    let unix = fixture.run(&["--format", "json"]);
+    fixture.add("README.md", &lf.replace('\n', "\r\n"));
+    let windows = fixture.run(&["--format", "json"]);
+    assert_eq!(windows.status.code(), Some(1));
+    assert_eq!(
+        codes(&windows),
+        vec![
+            (4, "missing_script_file".into()),
+            (5, "missing_script_file".into())
+        ]
+    );
+    assert_eq!(windows.stdout, unix.stdout);
+}
+#[test]
 fn cd_chain_root_reset_ancestor_and_quoted_path() {
     let p = Fixture::new();
     p.add("package.json", r#"{"scripts":{"root":"echo root"}}"#);

@@ -1,0 +1,59 @@
+name: Windows download smoke tests
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  portable-download:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Wear Reducer
+            expected_exit: 0
+          - name: Trace Lens
+            expected_exit: 0
+          - name: README Doctor
+            expected_exit: 1
+          - name: README Anything
+            expected_exit: 0
+    name: Download and run ${{ matrix.name }}
+    steps:
+      - name: Run the packaged Windows launcher on its included example
+        shell: pwsh
+        env:
+          TOOL_NAME: ${{ matrix.name }}
+          EXPECTED_EXIT: ${{ matrix.expected_exit }}
+        run: |
+          $root = Join-Path $env:RUNNER_TEMP 'Fresh download with spaces'
+          $zip = Join-Path $env:RUNNER_TEMP 'Four-Rust-Tools-Windows-x64.zip'
+          $url = "https://raw.githubusercontent.com/$env:GITHUB_REPOSITORY/$env:GITHUB_SHA/downloads/Four-Rust-Tools-Windows-x64.zip"
+          Invoke-WebRequest -Uri $url -OutFile $zip
+          Expand-Archive -LiteralPath $zip -DestinationPath $root
+          $package = Join-Path $root 'Four Rust Tools - Windows x64'
+          $tool = Join-Path $package $env:TOOL_NAME
+          $launcher = Join-Path $tool 'Run.exe'
+          $output = & $launcher --demo
+          $code = $LASTEXITCODE
+          $output | Write-Host
+          if ($code -ne [int]$env:EXPECTED_EXIT) { throw "Unexpected exit: $code" }
+          $captured = $output -join "`n"
+          switch ($env:TOOL_NAME) {
+            'Wear Reducer' {
+              $json = Get-Content -Raw (Get-ChildItem (Join-Path $tool 'Output') -Filter '*.json' | Select-Object -ExpandProperty FullName) | ConvertFrom-Json
+              if (@($json).Count -lt 1) { throw 'No readings returned' }
+            }
+            'Trace Lens' {
+              $html = Get-Content -Raw (Get-ChildItem (Join-Path $tool 'Output') -Filter '*.html' | Select-Object -ExpandProperty FullName)
+              if ($html -notmatch '<html') { throw 'No HTML report returned' }
+            }
+            'README Doctor' {
+              if ($captured -notmatch 'broken_local_link' -or $captured -notmatch 'missing_package_script' -or $captured -notmatch 'missing_script_file') { throw 'Expected findings missing' }
+            }
+            'README Anything' {
+              if ($captured -notmatch '(?m)^# ') { throw 'No Markdown heading returned' }
+            }
+          }
+          Write-Host "PASS: $env:TOOL_NAME"
+          exit 0

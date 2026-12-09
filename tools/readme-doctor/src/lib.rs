@@ -460,7 +460,11 @@ pub fn inspect(
     relative: String,
     config: &Config,
 ) -> Result<Report, String> {
-    let md = bounded_text(doc).map_err(|e| format!("cannot read Markdown: {e}"))?;
+    // Normalize Windows line endings before parsing: pulldown-cmark can emit
+    // separate text events for CRLF inside fenced blocks.
+    let md = bounded_text(doc)
+        .map_err(|e| format!("cannot read Markdown: {e}"))?
+        .replace("\r\n", "\n");
     let starts: Vec<_> = std::iter::once(0)
         .chain(md.match_indices('\n').map(|(n, _)| n + 1))
         .collect();
